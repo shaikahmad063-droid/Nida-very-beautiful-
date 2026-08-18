@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tulip Scan: World's Prettiest Girl</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: 'Playfair Display', serif; /* A more elegant font suitable for tulips */
+        }
+
+        body {
+            /* Tulip garden gradient background */
+            background: linear-gradient(135deg, #a8e6cf 0%, #dcedc1 99%, #ffd3b6 100%);
+            height: 100vh;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 2.5rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            text-align: center;
+            max-width: 450px;
+            width: 90%;
+            position: relative;
+            z-index: 10;
+            border: 2px solid #ff8b94; /* Delicate border color */
+        }
+
+        h1 {
+            color: #d63384;
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+        }
+
+        p {
+            color: #555;
+            font-size: 1.1rem;
+            line-height: 1.5;
+        }
+
+        /* Loading Bar Styles */
+        .progress-container {
+            width: 100%;
+            background-color: #e0e0e0;
+            border-radius: 20px;
+            margin: 25px 0 15px 0;
+            overflow: hidden;
+            height: 20px;
+        }
+
+        .progress-bar {
+            width: 0%;
+            height: 100%;
+            /* Pink to tulip pink gradient */
+            background: linear-gradient(90deg, #ff8b94, #ffb3ba);
+            border-radius: 20px;
+            transition: width 0.1s ease;
+        }
+
+        .status-text {
+            font-size: 0.95rem;
+            color: #d63384;
+            font-weight: bold;
+            min-height: 24px;
+        }
+
+        /* Buttons */
+        .btn-group {
+            margin-top: 30px;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            position: relative;
+            min-height: 60px;
+        }
+
+        button {
+            padding: 12px 28px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: transform 0.2s, background 0.2s;
+        }
+
+        .action-btn {
+            background-color: #ff8b94; /* Tulip pink */
+            color: white;
+            box-shadow: 0 4px 15px rgba(255, 139, 148, 0.4);
+            margin-top: 15px;
+        }
+
+        .action-btn:hover {
+            transform: scale(1.05);
+            background-color: #ffb3ba;
+        }
+
+        #noBtn {
+            background-color: #a8e6cf; /* Light tulip leaf green */
+            color: #555;
+            position: absolute;
+            transition: all 0.2s ease-out;
+        }
+
+        /* Pop & Disappear Animation */
+        .pop-disappear {
+            animation: popVanish 0.6s forwards cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            pointer-events: none;
+        }
+
+        @keyframes popVanish {
+            0% { transform: scale(1) rotate(0deg); opacity: 1; }
+            40% { transform: scale(1.4) rotate(15deg); opacity: 1; }
+            100% { transform: scale(0) rotate(-45deg); opacity: 0; }
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        .tulip-icon {
+            font-size: 2.5rem;
+            animation: gentle-bounce 2s infinite ease-in-out;
+            color: #ff8b94;
+        }
+
+        @keyframes gentle-bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        /* Celebration Tulips Styling */
+        .tulip-confetti {
+            position: absolute;
+            pointer-events: none;
+            opacity: 0.8;
+            font-size: 1.5rem;
+            color: #ffb3ba;
+            z-index: 5;
+        }
+
+        /* Float up and fade animation */
+        @keyframes float-tulip {
+            0% { transform: translateY(100vh) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-100px) rotate(360deg); opacity: 0; }
+        }
+    </style>
+    <!-- Add elegant font -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Roboto&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- PAGE 1: The Loading & Scanning Screen -->
+    <div class="card" id="page1">
+        <div class="tulip-icon">🌷🔍</div>
+        <h1>Tulip Field Scan</h1>
+        <p>Analyzing aesthetic frequencies across the globe...</p>
+        
+        <div class="progress-container">
+            <div class="progress-bar" id="progressBar"></div>
+        </div>
+        <div class="status-text" id="statusText">Bypassing cosmic petals...</div>
+
+        <button class="action-btn hidden" id="nextPageBtn" onclick="goToPage2()">View Analysis ➔</button>
+    </div>
+
+    <!-- PAGE 2: Unclickable No Quiz -->
+    <div class="card hidden" id="page2">
+        <div class="tulip-icon">🌷💖🌷</div>
+        <h1>Analysis Complete!</h1>
+        <p>Match Found: Peak bloom prettiness confirmed.</p>
+        <p style="font-size: 0.95rem; color: #888;">System requires mandatory verification:</p>
+        <p><strong>Are you the most beautiful girl in the entire world?</strong></p>
+        
+        <div class="btn-group" id="quizContainer">
+            <button class="action-btn" id="yesBtn" onclick="acceptTruth()">100% YES!</button>
+            <button id="noBtn">No way</button>
+        </div>
+    </div>
+
+    <!-- PAGE 3: Final Victory Screen -->
+    <div class="card hidden" id="page3">
+        <div class="tulip-icon">🌸🔒✨</div>
+        <h1>I knew it!</h1>
+        <p>The garden system has recorded your confession.</p>
+        <p><strong>Case Closed! You are officially, undeniably gorgeous. 🌷</strong></p>
+    </div>
+
+    <script>
+        // Page 1: Loading Simulation
+        let progress = 0;
+        const progressBar = document.getElementById('progressBar');
+        const statusText = document.getElementById('statusText');
+        const nextPageBtn = document.getElementById('nextPageBtn');
+
+        const statusMessages = [
+            { pct: 10, text: "Planting aesthetic seeds..." },
+            { pct: 35, text: "Scanning standard flower levels..." },
+            { pct: 60, text: "Match found: Prettiness exceeding tulips..." },
+            { pct: 85, text: "Locking on target in full bloom..." },
+            { pct: 100, text: "Most beautiful girl identified! 🎯" }
+        ];
+
+        const interval = setInterval(() => {
+            progress += 1;
+            progressBar.style.width = progress + '%';
+
+            statusMessages.forEach(msg => {
+                if (progress === msg.pct) {
+                    statusText.innerText = msg.text;
+                }
+            });
+
+            if (progress >= 100) {
+                clearInterval(interval);
+                nextPageBtn.classList.remove('hidden');
+            }
+        }, 40); // Standard speed (~4s)
+
+        // Navigation
+        function goToPage2() {
+            document.getElementById('page1').classList.add('hidden');
+            document.getElementById('page2').classList.remove('hidden');
+            setupNoButton();
+        }
+
+        // Final Celebration Transition
+        function acceptTruth() {
+            document.getElementById('page2').classList.add('hidden');
+            document.getElementById('page3').classList.remove('hidden');
+            createTulipCelebration();
+        }
+
+        // Unclickable "No" Button with disappearing logic
+        function setupNoButton() {
+            const noBtn = document.getElementById('noBtn');
+            const page2 = document.getElementById('page2');
+            let clickCount = 0;
+            const maxClicksBeforeDisappear = 4;
+
+            noBtn.style.left = '60%'; // initial pos
+
+            function handleNoInteraction(e) {
+                e.preventDefault();
+                clickCount++;
+
+                if (clickCount < maxClicksBeforeDisappear) {
+                    // Teleport button within card boundaries
+                    const cardRect = page2.getBoundingClientRect();
+                    const btnRect = noBtn.getBoundingClientRect();
+
+                    const maxX = cardRect.width - btnRect.width - 30;
+                    const maxY = cardRect.height - btnRect.height - 30;
+
+                    const randomX = Math.floor(Math.random() * maxX);
+                    const randomY = Math.floor(Math.random() * maxY);
+
+                    noBtn.style.position = 'absolute';
+                    noBtn.style.left = `${randomX}px`;
+                    noBtn.style.top = `${randomY}px`;
+                } else {
+                    // Trigger pop & vanish animation on 4th click
+                    noBtn.classList.add('pop-disappear');
+                    setTimeout(() => {
+                        noBtn.style.display = 'none';
+                    }, 600);
+                }
+            }
+
+            // Works for mouse and touch
+            noBtn.addEventListener('click', handleNoInteraction);
+            noBtn.addEventListener('touchstart', handleNoInteraction);
+        }
+
+        // --- Celebration Tulip Confetti Function ---
+        function createTulipCelebration() {
+            const tulipEmojis = ['🌷', '🌸', '🌹', '🌺', '💖']; // Varied garden emojis
+            const particleCount = 40; // Number of floating items
+
+            for (let i = 0; i < particleCount; i++) {
+                const tulip = document.createElement('div');
+                tulip.className = 'tulip-confetti';
+                
+                // Set random properties for animation
+                tulip.innerText = tulipEmojis[Math.floor(Math.random() * tulipEmojis.length)];
+                tulip.style.left = Math.random() * 100 + 'vw'; // Random horizontal start
+                tulip.style.animationDelay = Math.random() * 2 + 's'; // Varied delays
+                tulip.style.fontSize = (0.8 + Math.random() * 1.5) + 'rem'; // Varied sizes
+
+                // Tulip colors: mix of pinks and soft whites
+                const colorPalette = ['#ff8b94', '#ffb3ba', '#ffd3b6', '#fff1e6'];
+                tulip.style.color = colorPalette[Math.floor(Math.random() * colorPalette.length)];
+
+                // Apply unique floating animation duration and path
+                const duration = 4 + Math.random() * 4; // 4 to 8 seconds
+                tulip.style.animation = `float-tulip ${duration}s linear infinite`;
+
+                document.body.appendChild(tulip);
+            }
+        }
+    </script>
+</body>
+  </html>
+  
